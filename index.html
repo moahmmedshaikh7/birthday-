@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>For My Love 💌</title>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    background:#05020a;
+
+    color:white;
+
+    font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
+}
+
+
+/* =========================
+   MAIN BACKGROUND
+========================= */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    radial-gradient(
+        circle at 50% 40%,
+        #351052 0%,
+        #160622 35%,
+        #05020a 75%
+    );
+
+    z-index:-10;
+}
+
+
+.glow{
+
+    position:fixed;
+
+    width:330px;
+    height:330px;
+
+    border-radius:50%;
+
+    background:
+    rgba(170,80,255,.13);
+
+    filter:blur(90px);
+
+    top:35%;
+    left:50%;
+
+    transform:
+    translate(-50%,-50%);
+
+    animation:
+    backgroundGlow 6s
+    ease-in-out infinite alternate;
+}
+
+
+@keyframes backgroundGlow{
+
+    from{
+        transform:
+        translate(-50%,-50%)
+        scale(.8);
+    }
+
+    to{
+        transform:
+        translate(-50%,-50%)
+        scale(1.4);
+    }
+
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.star{
+
+    position:fixed;
+
+    width:2px;
+    height:2px;
+
+    background:white;
+
+    border-radius:50%;
+
+    opacity:.3;
+
+    animation:
+    twinkle 3s infinite;
+
+    pointer-events:none;
+}
+
+
+@keyframes twinkle{
+
+    0%,100%{
+        opacity:.15;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(2);
+    }
+
+}
+
+
+/* =========================
+   PAGES
+========================= */
+
+.page{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:30px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:
+    scale(1.06);
+
+    transition:
+
+    opacity 1s ease,
+
+    transform 1s ease,
+
+    visibility 1s;
+
+    z-index:1;
+}
+
+
+.page.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:scale(1);
+
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+.tiny{
+
+    color:#cba8e9;
+
+    letter-spacing:5px;
+
+    font-size:11px;
+
+    text-transform:uppercase;
+
+    margin-bottom:25px;
+
+    animation:
+    fadeUp 1.5s forwards;
+}
+
+
+h1{
+
+    font-size:
+    clamp(
+        38px,
+        11vw,
+        88px
+    );
+
+    color:#e8c66a;
+
+    text-shadow:
+
+    0 0 15px
+    rgba(232,198,106,.5),
+
+    0 0 45px
+    rgba(232,198,106,.2);
+
+    animation:
+    nameGlow 3s
+    ease-in-out infinite alternate;
+}
+
+
+@keyframes nameGlow{
+
+    from{
+
+        text-shadow:
+        0 0 10px
+        rgba(232,198,106,.3);
+    }
+
+    to{
+
+        text-shadow:
+        0 0 25px
+        rgba(232,198,106,.7),
+
+        0 0 60px
+        rgba(232,198,106,.25);
+    }
+
+}
+
+
+h2{
+
+    font-size:
+    clamp(
+        30px,
+        9vw,
+        55px
+    );
+
+    color:#e8c66a;
+
+    margin-bottom:25px;
+
+}
+
+
+p{
+
+    max-width:620px;
+
+    color:#eadff2;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+}
+
+
+/* =========================
+   FADE UP
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(25px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+    }
+
+}
+
+
+/* =========================
+   HEARTS
+========================= */
+
+.heart{
+
+    font-size:70px;
+
+    margin:30px 0;
+
+    animation:
+    heartbeat 1.5s infinite;
+
+    filter:
+    drop-shadow(
+        0 0 18px
+        rgba(255,80,150,.7)
+    );
+}
+
+
+@keyframes heartbeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    15%{
+        transform:scale(1.18);
+    }
+
+    30%{
+        transform:scale(1);
+    }
+
+    45%{
+        transform:scale(1.12);
+    }
+
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.next{
+
+    margin-top:40px;
+
+    padding:
+    14px 30px;
+
+    border:
+    1px solid
+    rgba(232,198,106,.7);
+
+    border-radius:50px;
+
+    background:
+    rgba(255,255,255,.035);
+
+    color:#e8c66a;
+
+    font-family:
+    Georgia,
+    serif;
+
+    font-size:14px;
+
+    letter-spacing:2px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    animation:
+    buttonGlow 3s infinite;
+}
+
+
+.next:hover,
+.next:active{
+
+    background:#e8c66a;
+
+    color:#160622;
+
+    box-shadow:
+    0 0 35px
+    rgba(232,198,106,.5);
+
+}
+
+
+@keyframes buttonGlow{
+
+    0%,100%{
+        box-shadow:
+        0 0 0
+        rgba(232,198,106,0);
+    }
+
+    50%{
+        box-shadow:
+        0 0 18px
+        rgba(232,198,106,.18);
+    }
+
+}
+
+
+/* =========================
+   LETTER
+========================= */
+
+.letter{
+
+    max-width:650px;
+
+    padding:
+    38px 27px;
+
+    border:
+    1px solid
+    rgba(232,198,106,.25);
+
+    border-radius:25px;
+
+    background:
+    rgba(255,255,255,.035);
+
+    backdrop-filter:
+    blur(15px);
+
+    box-shadow:
+
+    0 0 50px
+    rgba(80,20,120,.25),
+
+    inset 0 0 30px
+    rgba(255,255,255,.02);
+
+    animation:
+    letterAppear 1.5s ease;
+}
+
+
+@keyframes letterAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(30px)
+        scale(.96);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0)
+        scale(1);
+    }
+
+}
+
+
+/* =========================
+   LETTER TEXT
+========================= */
+
+.letterText{
+
+    opacity:0;
+
+}
+
+
+.letterText.show{
+
+    opacity:1;
+}
+
+
+.line{
+
+    display:block;
+
+    opacity:0;
+
+    transform:
+    translateY(12px);
+
+    margin-bottom:17px;
+}
+
+
+.line.show{
+
+    animation:
+    letterLine 1.5s
+    forwards;
+}
+
+
+@keyframes letterLine{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(15px);
+
+        filter:blur(5px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+        filter:blur(0);
+    }
+
+}
+
+
+/* =========================
+   SIGNATURE
+========================= */
+
+.signature{
+
+    margin-top:35px;
+
+    color:#d8b4fe;
+
+    font-size:25px;
+
+    font-style:italic;
+
+    opacity:0;
+}
+
+
+.signature.show{
+
+    animation:
+    fadeUp 2s forwards;
+}
+
+
+/* =========================
+   FLOATING PARTICLES
+========================= */
+
+.particle{
+
+    position:fixed;
+
+    bottom:-30px;
+
+    pointer-events:none;
+
+    color:#e8c66a;
+
+    font-size:15px;
+
+    animation:
+    floatUp linear forwards;
+
+    z-index:5;
+}
+
+
+@keyframes floatUp{
+
+    from{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:0;
+    }
+
+    15%{
+
+        opacity:.8;
+    }
+
+    to{
+
+        transform:
+        translateY(-110vh)
+        rotate(360deg);
+
+        opacity:0;
+    }
+
+}
+
+
+/* ==================================================
+   FINAL SURPRISE OVERLAY
+================================================== */
+
+#surprise{
+
+    position:fixed;
+
+    inset:0;
+
+    width:100vw;
+    height:100vh;
+
+    background:#000;
+
+    z-index:99999;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+
+    transition:
+    opacity 2.5s ease,
+    visibility 2.5s ease;
+}
+
+
+#surprise.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+    pointer-events:auto;
+}
+
+
+/* CANVAS */
+
+#heartCanvas{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:100%;
+    height:100%;
+
+    opacity:0;
+
+    transition:
+    opacity 2s ease;
+
+    pointer-events:none;
+}
+
+
+#heartCanvas.show{
+
+    opacity:1;
+}
+
+
+/* FINAL MESSAGE */
+
+.surpriseMessage{
+
+    position:absolute;
+
+    bottom:12%;
+
+    left:0;
+
+    width:100%;
+
+    text-align:center;
+
+    opacity:0;
+
+    color:#f4d58a;
+
+    font-size:22px;
+
+    font-style:italic;
+
+    text-shadow:
+    0 0 15px
+    rgba(232,198,106,.7);
+
+    transition:
+    opacity 2.5s ease;
+}
+
+
+.surpriseMessage.show{
+
+    opacity:1;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px){
+
+    p{
+
+        font-size:16px;
+
+    }
+
+    .letter{
+
+        padding:
+        30px 20px;
+
+    }
+
+    .surpriseMessage{
+
+        font-size:19px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<audio id="birthdayMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+    
+<!-- BACKGROUND -->
+
+<div class="background"></div>
+
+<div class="glow"></div>
+
+
+<!-- STARS -->
+
+<script>
+
+for(let i=0;i<120;i++){
+
+    const star=
+    document.createElement("div");
+
+    star.className="star";
+
+    star.style.left=
+    Math.random()*100+"vw";
+
+    star.style.top=
+    Math.random()*100+"vh";
+
+    star.style.animationDelay=
+    Math.random()*4+"s";
+
+    document.body.appendChild(star);
+
+}
+
+</script>
+
+
+
+<!-- ==================================================
+     PAGE 1
+================================================== -->
+
+<section
+class="page active"
+id="page1">
+
+
+<div class="tiny">
+
+    I made something for you
+
+</div>
+
+
+<div class="heart">
+
+    💌
+
+</div>
+
+
+<p>
+
+    It's not much...
+
+    <br>
+
+    but I hope you keep
+    this little moment forever.
+
+</p>
+
+
+<button
+class="next"
+onclick="nextPage()">
+
+    OPEN IT ✨
+
+</button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     PAGE 2
+================================================== -->
+
+<section
+class="page"
+id="page2">
+
+
+<div class="tiny">
+
+    This is for
+
+</div>
+
+
+<h1>
+
+    Maimunnisa Noor
+
+</h1>
+
+
+<div class="heart">
+
+    ♡
+
+</div>
+
+
+<p>
+
+    Someone who became much more special
+    than she probably realizes.
+
+</p>
+
+
+<button
+class="next"
+onclick="nextPage()">
+
+    CONTINUE
+
+</button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     PAGE 3
+================================================== -->
+
+<section
+class="page"
+id="page3">
+
+
+<div class="tiny">
+
+    Today is different
+
+</div>
+
+
+<h2>
+
+    Happy Birthday 🎂
+
+</h2>
+
+
+<p>
+
+    Today is the day the world got
+    a little more beautiful
+    because you became a part of it.
+
+</p>
+
+
+<button
+class="next"
+onclick="nextPage()">
+
+    THERE'S MORE 💫
+
+</button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     PAGE 4 — LETTER
+================================================== -->
+
+<section
+class="page"
+id="page4">
+
+
+<div class="letter">
+
+
+<div class="tiny">
+
+    A little message
+
+</div>
+
+
+<p
+class="letterText"
+id="letterText">
+
+
+<span class="line">
+
+    I hope this new year of your life
+    gives you countless reasons to smile.
+
+</span>
+
+
+<span class="line">
+
+    I hope your dreams get closer,
+    your worries become smaller,
+    and your happiest moments become
+    memories you never forget.
+
+</span>
+
+
+<span class="line">
+
+    And whenever life gets difficult,
+    I hope you remember that
+    you are more precious than you think.
+
+</span>
+
+
+<span class="line">
+
+    You deserve happiness,
+    beautiful moments,
+    and every good thing life can give you.
+
+</span>
+
+
+</p>
+
+
+</div>
+
+
+<button
+class="next"
+onclick="nextPage()">
+
+    ONE LAST THING
+
+</button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     PAGE 5
+================================================== -->
+
+<section
+class="page"
+id="page5">
+
+
+<div class="tiny">
+
+    Remember this
+
+</div>
+
+
+<div class="heart">
+
+    ❤️
+
+</div>
+
+
+<p>
+
+    You don't need to be perfect
+    to be special.
+
+    <br><br>
+
+    You already are.
+
+</p>
+
+
+<div
+class="signature"
+id="signature">
+
+    Happy Birthday, my love ❤️
+
+</div>
+
+
+<button
+class="next"
+onclick="showSurprise()">
+
+    ONE LAST SURPRISE ✨
+
+</button>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     FINAL SURPRISE
+================================================== -->
+
+<div
+id="surprise">
+
+
+<canvas
+id="heartCanvas">
+</canvas>
+
+
+<div
+class="surpriseMessage"
+id="surpriseMessage">
+
+    Forever yours, my love ❤️
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+/* ==================================================
+   PAGE SYSTEM
+================================================== */
+
+let currentPage=1;
+
+const totalPages=5;
+
+
+function nextPage(){
+    
+    const music = document.getElementById("birthdayMusic");
+
+    if(currentPage === 1){
+        music.volume = 0.5;
+        music.play().catch(()=>{});
+    }
+    
+    if(currentPage>=totalPages)
+        return;
+
+
+    document
+    .getElementById(
+        "page"+currentPage
+    )
+    .classList.remove("active");
+
+
+    currentPage++;
+
+
+    setTimeout(()=>{
+
+        const page=
+        document.getElementById(
+            "page"+currentPage
+        );
+
+
+        page.classList.add("active");
+
+
+        /* LETTER */
+
+        if(currentPage===4){
+
+            startLetter();
+
+        }
+
+
+        /* SIGNATURE */
+
+        if(currentPage===5){
+
+            setTimeout(()=>{
+
+                document
+                .getElementById(
+                    "signature"
+                )
+                .classList.add("show");
+
+            },1800);
+
+        }
+
+    },300);
+
+}
+
+
+/* ==================================================
+   LETTER ANIMATION
+================================================== */
+
+function startLetter(){
+
+    const letter=
+    document.getElementById(
+        "letterText"
+    );
+
+
+    const lines=
+    document.querySelectorAll(
+        "#page4 .line"
+    );
+
+
+    letter.classList.add("show");
+
+
+    lines.forEach(
+        (line,index)=>{
+
+            setTimeout(()=>{
+
+                line.classList.add(
+                    "show"
+                );
+
+            },1000 + index*1800);
+
+        }
+    );
+
+}
+
+
+/* ==================================================
+   FLOATING PARTICLES
+================================================== */
+
+function createParticle(){
+
+    const particle=
+    document.createElement("div");
+
+    particle.className="particle";
+
+
+    const symbols=[
+
+        "♡",
+        "✦",
+        "✧",
+        "💜",
+        "✨"
+
+    ];
+
+
+    particle.innerHTML=
+    symbols[
+        Math.floor(
+            Math.random()*
+            symbols.length
+        )
+    ];
+
+
+    particle.style.left=
+    Math.random()*100+"vw";
+
+
+    particle.style.animationDuration=
+    (5+Math.random()*6)+"s";
+
+
+    document.body.appendChild(
+        particle
+    );
+
+
+    setTimeout(()=>{
+
+        particle.remove();
+
+    },11000);
+
+}
+
+
+setInterval(
+    createParticle,
+    650
+);
+
+
+/* ==================================================
+   FINAL SURPRISE
+================================================== */
+
+let surpriseStarted=false;
+
+
+function showSurprise(){
+
+    if(surpriseStarted)
+        return;
+
+
+    surpriseStarted=true;
+
+
+    const surprise=
+    document.getElementById(
+        "surprise"
+    );
+
+
+    const canvas=
+    document.getElementById(
+        "heartCanvas"
+    );
+
+
+    const message=
+    document.getElementById(
+        "surpriseMessage"
+    );
+
+
+    /* Reset everything */
+
+    canvas.classList.remove("show");
+
+    message.classList.remove("show");
+
+
+    /*
+       FIRST:
+       Make the entire screen black.
+    */
+
+    surprise.classList.add(
+        "active"
+    );
+
+
+    /*
+       WAIT UNTIL SCREEN IS
+       COMPLETELY BLACK.
+    */
+
+    setTimeout(()=>{
+
+        canvas.classList.add(
+            "show"
+        );
+
+
+        drawLoveHeart();
+
+    },2800);
+
+}
+
+
+/* ==================================================
+   LOVE HEART
+================================================== */
+
+function drawLoveHeart(){
+
+    const canvas=
+    document.getElementById(
+        "heartCanvas"
+    );
+
+
+    const ctx=
+    canvas.getContext("2d");
+
+
+    canvas.width=
+    window.innerWidth;
+
+
+    canvas.height=
+    window.innerHeight;
+
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    let scale=
+    Math.min(
+        canvas.width,
+        canvas.height
+    )/45;
+
+
+    let currentScale=11;
+
+    let i=0;
+
+
+    ctx.textAlign="center";
+
+    ctx.textBaseline="middle";
+
+
+    function drawHeart(){
+
+        if(currentScale>16){
+
+            setTimeout(()=>{
+
+                document
+                .getElementById(
+                    "surpriseMessage"
+                )
+                .classList.add(
+                    "show"
+                );
+
+            },1200);
+
+
+            return;
+
+        }
+
+
+        let angle=
+        i*
+        (Math.PI*2)/
+        120;
+
+
+        let x=
+
+        16*
+        Math.pow(
+            Math.sin(angle),
+            3
+        )*
+        currentScale;
+
+
+        let y=
+
+        (
+
+            13*
+            Math.cos(angle)
+
+            -
+
+            5*
+            Math.cos(
+                2*angle
+            )
+
+            -
+
+            2*
+            Math.cos(
+                3*angle
+            )
+
+            -
+
+            Math.cos(
+                4*angle
+            )
+
+        )*
+        currentScale;
+
+
+        /*
+           SOFT GLOW
+        */
+
+        ctx.shadowBlur=12;
+
+        ctx.shadowColor=
+        "rgba(255,120,180,.9)";
+
+
+        /*
+           SLIGHTLY VARY
+           THE PINK
+        */
+
+        ctx.fillStyle=
+
+        i%3===0
+
+        ? "#ffd1dc"
+
+        : "#ffb6c1";
+
+
+        ctx.font=
+        "bold 8px Arial";
+
+
+        ctx.fillText(
+
+            "I love you",
+
+            canvas.width/2
+            +
+            x*
+            scale/
+            10,
+
+            canvas.height/2
+            -
+            y*
+            scale/
+            10
+
+        );
+
+
+        i++;
+
+
+        if(i>=120){
+
+            i=0;
+
+            currentScale+=.5;
+
+        }
+
+
+        requestAnimationFrame(
+            drawHeart
+        );
+
+    }
+
+
+    drawHeart();
+
+}
+
+
+/* ==================================================
+   RESIZE
+================================================== */
+
+window.addEventListener(
+    "resize",
+    ()=>{
+
+        const canvas=
+        document.getElementById(
+            "heartCanvas"
+        );
+
+
+        if(canvas){
+
+            canvas.width=
+            window.innerWidth;
+
+            canvas.height=
+            window.innerHeight;
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
